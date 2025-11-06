@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import SayHallo from "./HelloWorld";
+import RestAPI from "./restAPI";
 // tipe data props adalah object
 const Page = ({ text= "Hello World (Parent)" }) => {
     const [handleClick, setHandleClick] = useState(() => alert("Hello from Page"));
@@ -16,7 +17,7 @@ const Page = ({ text= "Hello World (Parent)" }) => {
             </div>
             <div className="text-[50] bg-gray-500 m-10 p-10 font-serif text-center">
                 <h1>Rest API</h1>
-                
+                <RestAPI />
             </div>
 
         </>
