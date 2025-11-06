@@ -14,6 +14,11 @@ const Page = ({ text= "Hello World (Parent)" }) => {
                     click me
             </button>
             </div>
+            <div className="text-[50] bg-gray-500 m-10 p-10 font-serif text-center">
+                <h1>Rest API</h1>
+                
+            </div>
+
         </>
     )
 }
