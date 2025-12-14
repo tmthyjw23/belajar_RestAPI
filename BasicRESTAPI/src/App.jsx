@@ -1,38 +1,80 @@
-import { useState, useEffect } from 'react';
+import { useState } from "react";
 
 function App() {
-    const [count, setCount] = useState(0);
+    const [title, setTitle] = useState("");
+    const [body, setBody] = useState("");
+    const [writer, setWriter] = useState("");
+    const [success, setSuccess] = useState(false);
+    const [loading, setLoading] = useState(false);
 
-    useEffect(() => {
-        // Set the document title when the component mounts
-        document.title = 'DarkModern Counter';
-    }, []);
+    const handleSubmit = async(e) => {
+        e.preventDefault();
+
+        setLoading(true);
+        setSuccess(false);
+
+        fetch("https://jsonplaceholder.typicode.com/posts", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            title: title,
+            body: body,
+            userId: 1,
+        }),
+        })
+        .then((res) => res.json())
+        .then((data) => {
+            console.log(data);
+            setLoading(false);
+            setSuccess(true);
+            setTitle("");
+            setBody("");
+            setWriter("");
+        })
+        .catch((error) => {
+        // 3. Jangan lupa handle error
+        console.error("Error:", error);
+        setLoading(false);
+        setSuccess(false);
+        });
+    };
+
 
     return (
-        <main className="flex min-h-screen flex-col items-center justify-center bg-slate-900 p-4">
-            <div className="w-full max-w-md rounded-2xl bg-slate-800 p-8 shadow-2xl ring-1 ring-white/10">
-                <h1 className="text-center text-5xl font-bold text-cyan-400">
-                    Count: {count}
-                </h1>
-                <div className="mt-8 flex justify-center gap-4">
-                    <button
-                        onClick={() => setCount(count - 1)}
-                        className="rounded-lg bg-red-600 px-6 py-3 text-xl font-semibold text-white transition-all duration-300 ease-in-out hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-500/50"
-                    >
-                        -
-                    </button>
-                    <button
-                        onClick={() => setCount(count + 1)}
-                        className="rounded-lg bg-green-600 px-6 py-3 text-xl font-semibold text-white transition-all duration-300 ease-in-out hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-500/50"
-                    >
-                        +
-                    </button>
-                </div>
-            </div>
-            <footer className="mt-8 text-center text-slate-400">
-                <p>A simple counter with a dark, modern theme.</p>
-            </footer>
-        </main>
+        <div className="p-4 max-w-md mx-auto">
+        <h1 className="text-xl font-bold mb-4">Tambah Post</h1>
+
+        <form onSubmit={handleSubmit}>
+            <input
+            className="border p-2 w-full mb-3"
+            placeholder="Judul"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            />
+
+            <textarea
+            className="border p-2 w-full mb-3"
+            placeholder="Isi"
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+            />
+
+            <input
+            className="border p-2 w-full mb-3"
+            placeholder="Penulis"
+            value={writer}
+            onChange={(e) => setWriter(e.target.value)}
+            />
+
+            <button className="bg-green-500 text-white px-4 py-2 rounded" disabled={loading}>
+            {loading ? "Mengirim..." : "Kirim"}
+            </button>
+        </form>
+        {loading && <p className="text-blue-600 mt-3">Sedang mengirim...</p>}
+        {success && <p className="text-green-600 mt-3">Berhasil dikirim!</p> }
+        </div>
     );
 }
 
